@@ -1,0 +1,11 @@
+[Unit]
+Description=Provision Greengrass on device
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/greengrass-setup/setup-service/ggsetup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

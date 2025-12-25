@@ -1,0 +1,28 @@
+{
+  "name": "cdk",
+  "version": "0.1.0",
+  "bin": {
+    "cdk": "bin/cdk.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "24.10.1",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@aws-cdk/aws-bedrock-agentcore-alpha": "^2.227.0-alpha.0",
+    "@aws-cdk/aws-iot-actions-alpha": "^2.227.0-alpha.0",
+    "@aws-cdk/aws-iot-alpha": "^2.227.0-alpha.0",
+    "aws-cdk-lib": "2.227.0",
+    "constructs": "^10.4.3"
+  }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "mcp-mcp-greengrass-installer"
+version = "0.1.0"
+description = "AWS IoT Greengrass installer builder"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3",
+]

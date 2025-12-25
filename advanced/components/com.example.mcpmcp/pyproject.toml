@@ -1,0 +1,12 @@
+[project]
+name = "mcp-mcp-greengrass-component"
+version = "0.1.0"
+description = "AWS IoT Greengrass component"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gdk",
+]
+
+[tool.uv.sources]
+gdk = { git = "https://github.com/aws-greengrass/aws-greengrass-gdk-cli.git", rev = "v1.6.2" }

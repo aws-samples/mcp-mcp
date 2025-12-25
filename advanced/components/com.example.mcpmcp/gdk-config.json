@@ -1,0 +1,25 @@
+{
+  "component": {
+    "com.example.mcpmcp": {
+      "author": "Amazon",
+      "version": "NEXT_PATCH",
+      "build": {
+        "build_system": "zip",
+        "options": {
+          "excludes": [
+            ".*",
+            "pyproject.toml",
+            "uv.lock",
+            "gdk-config.json",
+            "README.md"
+          ]
+        }
+      },
+      "publish": {
+        "bucket": "<PLACEHOLDER_BUCKET>",
+        "region": "<PLACEHOLDER_REGION>"
+      }
+    }
+  },
+  "gdk_version": "1.6.2"
+}

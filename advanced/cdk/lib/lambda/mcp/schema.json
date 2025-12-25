@@ -1,0 +1,263 @@
+[
+    {
+        "name": "get_block",
+        "description": "Get the block type at the specified coordinates.Args:\nx: x coordinate, required, int\ny: y coordinate, required, int\nz: z coordinate, required, int\nReturns:\nBlock type ID as an integer",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                },
+                "z": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x",
+                "y",
+                "z"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Block type ID as an integer",
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "id"
+            ]
+        }
+    },
+    {
+        "name": "set_block",
+        "description": "Set a block at the specified coordinates.\nArgs:\nx: x coordinate, required, int\ny: y coordinate, required, int\nz: z coordinate, required, int\nblockType: type of block to set (0-255), required, int\nblockData: data value for the block (0-15), optional, int",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                },
+                "z": {
+                    "type": "integer"
+                },
+                "blockType": {
+                    "type": "integer"
+                },
+                "blockData": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x",
+                "y",
+                "z"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": " Result message"
+        }
+    },
+    {
+        "name": "set_blocks",
+        "description": "A function that places Blocks within the range of a 3D bounding box specified by arguments (defined by coordinates 1(x,y,z) and 2(x,y,z)) in Minecraft.\n\nArgs:\nx0: x value of coordinate 0, required , int\ny0: y value of coordinate 0, required , int\nz0: z value of coordinate 0, required , int\nx1: x value of coordinate 1, required , int\ny1: y value of coordinate 1, required , int\nz1: z value of coordinate 1, required , int\nBlockType: required\nAir is 0\nStone is 1\nGrass is 2\nDirt is 3\nCobblestone is 4\nOak Wood Plank is 5\nOak Sapling is 6\nBedrock is 7\nFlowing Water is 8\nStill Water is 9\nFlowing Lava is 10\nStill Lava is 11\nSand is 12\nGravel is 13\nGold Ore is 14\nIron Ore is 15\nCoal Ore is 16\nOak Wood is 17\nSponge is 19\nGlass is 20\nLapis Lazuli Ore is 21\nLapis Lazuli Block is 22\nDispenser is 23\nSandstone is 24\nNote Block is 25\nBed is 26\nPowered Rail is 27\nDetector Rail is 28\nSticky Piston is 29\nCobweb is 30\nDead Shrub is 31\nDead Bush is 32\nPiston is 33\nPiston Head is 34\nWhite Wool is 35\nDandelion is 37\nPoppy is 38\nBrown Mushroom is 39\nRed Mushroom is 40\nGold Block is 41\nIron Block is 42\nDouble Stone Slab is 43\nStone Slab is 44\nBricks is 45\nTNT is 46\nBookshelf is 47\nMoss Stone is 48\nObsidian is 49\nTorch is 50\nFire is 51\nMonster Spawner is 52\nOak Wood Stairs is 53\nChest is 54\nRedstone Wire is 55\nDiamond Ore is 56\nDiamond Block is 57\nCrafting Table is 58\nWheat Crops is 59\nFarmland is 60\nFurnace is 61\nBurning Furnace is 62\nStanding Sign Block is 63\nOak Door Block is 64\nLadder is 65\nRail is 66\nCobblestone Stairs is 67\nWallmounted Sign Block is 68\nLever is 69\nStone Pressure Plate is 70\nIron Door Block is 71\nWooden Pressure Plate is 72\nRedstone Ore is 73\nGlowing Redstone Ore is 74\nRedstone Torch Off is 75\nRedstone Torch On is 76\nStone Button is 77\nSnow is 78\nIce is 79\nSnow Block is 80\nCactus is 81\nClay is 82\nSugar Canes is 83\nJukebox is 84\nOak Fence is 85\nPumpkin is 86\nNetherrack is 87\nSoul Sand is 88\nGlowstone is 89\nNether Portal is 90\nJack O'Lantern is 91\nCake Block is 92\nRedstone Repeater Block Off is 93\nRedstone Repeater Block On is 94\nWhite Stained Glass is 95\nWooden Trapdoor is 96\nStone Monster Egg is 97\nStone Bricks is 98\nBrown Mushroom Block is 99\nRed Mushroom Block is 100\nIron Bars is 101\nGlass Pane is 102\nMelon Block is 103\nPumpkin Stem is 104\nMelon Stem is 105\nVines is 106\nOak Fence Gate is 107\nBrick Stairs is 108\nStone Brick Stairs is 109\nMycelium is 110\nLily Pad is 111\nNether Brick is 112\nNether Brick Fence is 113\nNether Brick Stairs is 114\nNether Wart is 115\nEnchantment Table is 116\nBrewing Stand is 117\nCauldron is 118\nEnd Portal is 119\nEnd Portal Frame is 120\nEnd Stone is 121\nDragon Egg is 122\nRedstone Lamp Inactive is 123\nRedstone Lamp Active is 124\nDouble Oak Wood Slab is 125\nOak Wood Slab is 126\nCocoa is 127\nSandstone Stairs is 128\nEmerald Ore is 129\nEnder Chest is 130\nTripwire Hook is 131\nTripwire is 132\nEmerald Block is 133\nSpruce Wood Stairs is 134\nBirch Wood Stairs is 135\nJungle Wood Stairs is 136\nCommand Block is 137\nBeacon is 138\nCobblestone Wall is 139\nFlower Pot is 140\nCarrots is 141\nPotatoes is 142\nWooden Button is 143\nMob Head is 144\nAnvil is 145\nTrapped Chest is 146\nWeighted Pressure Plate Light is 147\nWeighted Pressure Plate Heavy is 148\nRedstone Comparator Inactive is 149\nRedstone Comparator Active is 150\nDaylight Sensor is 151\nRedstone Block is 152\nNether Quartz Ore is 153\nHopper is 154\nQuartz Block is 155\nQuartz Stairs is 156\nActivator Rail is 157\nDropper is 158\nWhite Hardened Clay is 159\nWhite Stained Glass Pane is 160\nAcacia Leaves is 161\nAcacia Wood is 162\nAcacia Wood Stairs is 163\nDark Oak Wood Stairs is 164\nSlime Block is 165\nBarrier is 166\nIron Trapdoor is 167\nPrismarine is 168\nSea Lantern is 169\nHay Bale is 170\nWhite Carpet is 171\nHardened Clay is 172\nBlock of Coal is 173\nPacked Ice is 174\nSunflower is 175\nFreestanding Banner is 176\nWallmounted Banner is 177\nInverted Daylight Sensor is 178\nRed Sandstone is 179\nRed Sandstone Stairs is 180\nDouble Red Sandstone Slab is 181\nRed Sandstone Slab is 182\nSpruce Fence Gate is 183\nBirch Fence Gate is 184\nJungle Fence Gate is 185\nDark Oak Fence Gate is 186\nAcacia Fence Gate is 187\nSpruce Fence is 188\nBirch Fence is 189\nJungle Fence is 190\nDark Oak Fence is 191\nAcacia Fence is 192\nSpruce Door Block is 193\nBirch Door Block is 194\nJungle Door Block is 195\nAcacia Door Block is 196\nDark Oak Door Block is 197\nEnd Rod is 198\nChorus Plant is 199\nChorus Flower is 200\nPurpur Block is 201\nPurpur Pillar is 202\nPurpur Stairs is 203\nPurpur Double Slab is 204\nPurpur Slab is 205\nEnd Stone Bricks is 206\nBeetroot Block is 207\nGrass Path is 208\nEnd Gateway is 209\nRepeating Command Block is 210\nChain Command Block is 211\nFrosted Ice is 212\nMagma Block is 213\nNether Wart Block is 214\nRed Nether Brick is 215\nBone Block is 216\nStructure Void is 217\nObserver is 218\nWhite Shulker Box is 219\nOrange Shulker Box is 220\nMagenta Shulker Box is 221\nLight Blue Shulker Box is 222\nYellow Shulker Box is 223\nLime Shulker Box is 224\nPink Shulker Box is 225\nGray Shulker Box is 226\nLight Gray Shulker Box is 227\nCyan Shulker Box is 228\nPurple Shulker Box is 229\nBlue Shulker Box is 230\nBrown Shulker Box is 231\nGreen Shulker Box is 232\nRed Shulker Box is 233\nBlack Shulker Box is 234\nWhite Glazed Terracotta is 235\nOrange Glazed Terracotta is 236\nMagenta Glazed Terracotta is 237\nLight Blue Glazed Terracotta is 238\nYellow Glazed Terracotta is 239\nLime Glazed Terracotta is 240\nPink Glazed Terracotta is 241\nGray Glazed Terracotta is 242\nLight Gray Glazed Terracotta is 243\nCyan Glazed Terracotta is 244\nPurple Glazed Terracotta is 245\nBlue Glazed Terracotta is 246\nBrown Glazed Terracotta is 247\nGreen Glazed Terracotta is 248\nRed Glazed Terracotta is 249\nBlack Glazed Terracotta is 250\nWhite Concrete is 251\nWhite Concrete Powder is 252\nStructure Block is 255\n\nReturns:\nresult text",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x0": {
+                    "type": "integer"
+                },
+                "y0": {
+                    "type": "integer"
+                },
+                "z0": {
+                    "type": "integer"
+                },
+                "x1": {
+                    "type": "integer"
+                },
+                "y1": {
+                    "type": "integer"
+                },
+                "z1": {
+                    "type": "integer"
+                },
+                "blockType": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x0",
+                "y0",
+                "z0",
+                "x1",
+                "y1",
+                "z1",
+                "blockType"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Result message"
+        }
+    },
+    {
+        "name": "get_player_position",
+        "description": "Get the player's current position.\n\nArgs:\ntile: If True, get tile position instead of exact position, optional, bool\n\nReturns:\nDictionary containing x, y, z coordinates",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "tile": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "thing_name"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Dictionary containing x, y, z coordinates",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                },
+                "z": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x",
+                "y",
+                "z"
+            ]
+        }
+    },
+    {
+        "name": "set_player_position",
+        "description": "Set the player's position.\n\nArgs:\nx: x coordinate, required, float\ny: y coordinate, required, float\nz: z coordinate, required, float\ntile: If True, set tile position instead of exact position, optional, bool\n\nReturns:\nResult message",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                },
+                "z": {
+                    "type": "integer"
+                },
+                "tile": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x",
+                "y",
+                "z"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Result message"
+        }
+    },
+    {
+        "name": "post_to_chat",
+        "description": "Post a message to the Minecraft chat.\n\nArgs:\nmessage: Message to post to chat, required, str\n\nReturns:\nResult message",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "thing_name",
+                "message"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Result message"
+        }
+    },
+    {
+        "name": "get_height",
+        "description": "Get the height of the highest non-air block at the specified x,z coordinates.\n\nArgs:\nx: x coordinate, required, int\nz: z coordinate, required, int\n\nReturns:\nHeight (y-coordinate) as an integer",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "z": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "x",
+                "z"
+            ]
+        },
+        "outputSchema": {
+            "type": "object",
+            "description": "Height (y-coordinate) as an integer",
+            "properties": {
+                "thing_name": {
+                    "type": "string"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "thing_name",
+                "y"
+            ]
+        }
+    }
+]
