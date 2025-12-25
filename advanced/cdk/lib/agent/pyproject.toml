@@ -1,0 +1,12 @@
+[project]
+name = "mcp-mcp"
+version = "0.1.0"
+description = "Minecraft remote control Agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bedrock-agentcore",
+    "strands-agents",
+    "bedrock-agentcore-starter-toolkit",
+    "mcp-proxy-for-aws"
+]
